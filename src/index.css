@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "@fontsource/cinzel-decorative/700.css";
+@import "@fontsource/cinzel/400.css";
+@import "@fontsource/cinzel/600.css";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/500.css";
+@import "@fontsource/eb-garamond/600.css";
+@import "@fontsource/eb-garamond/400-italic.css";
+
+@theme {
+  --font-display: 'Cinzel Decorative', Georgia, serif;
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+
+  --color-ink-950: #0d0a12;
+  --color-ink-900: #14101c;
+  --color-ink-850: #1a1424;
+  --color-ink-800: #211a2d;
+  --color-ink-700: #2c2338;
+  --color-ink-600: #3a2f49;
+  --color-ink-500: #4d3e5f;
+
+  --color-gold-200: #f5e2a8;
+  --color-gold-300: #eecf7d;
+  --color-gold-400: #e2b957;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b8912a;
+
+  --color-blood-500: #a4293f;
+  --color-blood-400: #c53a52;
+
+  --color-arcane-400: #8a6bd8;
+  --color-arcane-500: #6f4fc4;
+
+  --color-parchment-100: #faf3e2;
+  --color-parchment-200: #f2e6c8;
+  --color-parchment-300: #e8d5a8;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-parchment-100);
+  font-family: var(--font-body);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold-500);
+  color: var(--color-ink-950);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-600) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-ink-500);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-600);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.bg-parchment-texture {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(111, 79, 196, 0.08), transparent 45%);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold-500), transparent);
+}
+
+.ornate-border {
+  border: 1px solid var(--color-gold-600);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.15), inset 0 0 30px rgba(212, 175, 55, 0.03);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.85; }
+  50% { opacity: 0.65; }
+  55% { opacity: 0.9; }
+}
+.animate-flicker {
+  animation: flicker 4s ease-in-out infinite;
+}
+
+@keyframes rollSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.animate-roll {
+  animation: rollSpin 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
