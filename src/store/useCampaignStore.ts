@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { makeId } from '@/lib/id';
 import type {
   Campaign, Combatant, DiceRollRecord, NPC, WikiPage, SessionLogEntry,
-  Monster, PartyMember, BattleMap, MapToken, ConditionTag,
+  Monster, PartyMember, BattleMap, MapToken, ConditionTag, AiPartyCharacter, PracticeMessage,
 } from '@/types';
 
 function createBlankCampaign(name: string): Campaign {
@@ -20,6 +20,18 @@ function createBlankCampaign(name: string): Campaign {
     combat: { round: 1, turnIndex: 0, combatants: [], active: false, log: [] },
     maps: [],
     diceHistory: [],
+    aiParty: [],
+    practiceSceneNotes: '',
+    practiceMessages: [],
+  };
+}
+
+function withPracticeDefaults(c: Campaign): Campaign {
+  return {
+    ...c,
+    aiParty: c.aiParty ?? [],
+    practiceSceneNotes: c.practiceSceneNotes ?? '',
+    practiceMessages: c.practiceMessages ?? [],
   };
 }
 
@@ -82,6 +94,14 @@ interface CampaignStoreState {
   // dice
   addDiceRoll: (roll: Omit<DiceRollRecord, 'id' | 'timestamp'>) => void;
   clearDiceHistory: () => void;
+
+  // AI party practice
+  setAiParty: (party: AiPartyCharacter[]) => void;
+  updateAiPartyMember: (id: string, patch: Partial<AiPartyCharacter>) => void;
+  setPracticeSceneNotes: (notes: string) => void;
+  addPracticeMessage: (message: Omit<PracticeMessage, 'id' | 'timestamp'>) => string;
+  updatePracticeMessage: (id: string, patch: Partial<PracticeMessage>) => void;
+  clearPracticeMessages: () => void;
 }
 
 function withActiveCampaign(
@@ -313,12 +333,47 @@ export const useCampaignStore = create<CampaignStoreState>()(
       clearDiceHistory: () => set((state) => ({
         campaigns: withActiveCampaign(state.campaigns, state.activeCampaignId, (c) => ({ ...c, diceHistory: [] })),
       })),
+
+      setAiParty: (party) => set((state) => ({
+        campaigns: withActiveCampaign(state.campaigns, state.activeCampaignId, (c) => ({ ...c, aiParty: party })),
+      })),
+      updateAiPartyMember: (id, patch) => set((state) => ({
+        campaigns: withActiveCampaign(state.campaigns, state.activeCampaignId, (c) => ({
+          ...c, aiParty: c.aiParty.map((m) => (m.id === id ? { ...m, ...patch } : m)),
+        })),
+      })),
+      setPracticeSceneNotes: (notes) => set((state) => ({
+        campaigns: withActiveCampaign(state.campaigns, state.activeCampaignId, (c) => ({ ...c, practiceSceneNotes: notes })),
+      })),
+      addPracticeMessage: (message) => {
+        const id = makeId();
+        set((state) => ({
+          campaigns: withActiveCampaign(state.campaigns, state.activeCampaignId, (c) => ({
+            ...c, practiceMessages: [...c.practiceMessages, { ...message, id, timestamp: Date.now() }],
+          })),
+        }));
+        return id;
+      },
+      updatePracticeMessage: (id, patch) => set((state) => ({
+        campaigns: withActiveCampaign(state.campaigns, state.activeCampaignId, (c) => ({
+          ...c, practiceMessages: c.practiceMessages.map((m) => (m.id === id ? { ...m, ...patch } : m)),
+        })),
+      })),
+      clearPracticeMessages: () => set((state) => ({
+        campaigns: withActiveCampaign(state.campaigns, state.activeCampaignId, (c) => ({ ...c, practiceMessages: [] })),
+      })),
     }),
     {
       name: 'ultimate-dm-companion-storage',
-      version: 1,
+      version: 2,
+      migrate: (persisted) => {
+        const state = persisted as { campaigns: Campaign[]; activeCampaignId: string | null };
+        return { ...state, campaigns: state.campaigns.map(withPracticeDefaults) };
+      },
       onRehydrateStorage: () => (state) => {
-        if (state && !state.activeCampaignId && state.campaigns.length > 0) {
+        if (!state) return;
+        state.campaigns = state.campaigns.map(withPracticeDefaults);
+        if (!state.activeCampaignId && state.campaigns.length > 0) {
           state.activeCampaignId = state.campaigns[0].id;
         }
       },

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { Settings, Plus, Trash2, Download, Upload, Users, AlertTriangle, ScrollText } from 'lucide-react';
+import { Settings, Plus, Trash2, Download, Upload, Users, AlertTriangle, ScrollText, KeyRound, Eye, EyeOff, Bot } from 'lucide-react';
 import { useActiveCampaign, useCampaignStore } from '@/store/useCampaignStore';
+import { useAiSettingsStore, DEFAULT_MODEL } from '@/store/useAiSettingsStore';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card, CardBody, CardHeader } from '@/components/ui/Card';
 import { Button, IconButton } from '@/components/ui/Button';
@@ -29,6 +30,12 @@ export function SettingsPage() {
   const [showNewCampaign, setShowNewCampaign] = useState(false);
   const [newCampaignName, setNewCampaignName] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const apiKey = useAiSettingsStore((s) => s.apiKey);
+  const setApiKey = useAiSettingsStore((s) => s.setApiKey);
+  const model = useAiSettingsStore((s) => s.model);
+  const setModel = useAiSettingsStore((s) => s.setModel);
+  const [showApiKey, setShowApiKey] = useState(false);
 
   if (!campaign) return null;
 
@@ -135,6 +142,33 @@ export function SettingsPage() {
               ))}
             </div>
           )}
+        </CardBody>
+      </Card>
+
+      <Card className="mt-4">
+        <CardHeader title="AI Player Setup" icon={<Bot size={18} />} subtitle="Powers the Player Practice Table. Your key is stored only in this browser and sent directly to Anthropic — never through any server of ours." />
+        <CardBody className="space-y-3">
+          <div>
+            <Label>Anthropic API Key</Label>
+            <div className="relative">
+              <Input
+                type={showApiKey ? 'text' : 'password'}
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+                placeholder="sk-ant-..."
+                className="pr-9"
+              />
+              <IconButton onClick={() => setShowApiKey((v) => !v)} className="absolute right-1 top-1/2 -translate-y-1/2 p-1.5 text-parchment-300/50">
+                {showApiKey ? <EyeOff size={14} /> : <Eye size={14} />}
+              </IconButton>
+            </div>
+            <p className="mt-1 text-xs text-parchment-300/40 flex items-center gap-1"><KeyRound size={11} /> Get a key at console.anthropic.com/settings/keys</p>
+          </div>
+          <div>
+            <Label>Model</Label>
+            <Input value={model} onChange={(e) => setModel(e.target.value)} placeholder={DEFAULT_MODEL} />
+            <p className="mt-1 text-xs text-parchment-300/40">Check console.anthropic.com/settings/models if a response says the model isn't found.</p>
+          </div>
         </CardBody>
       </Card>
 
