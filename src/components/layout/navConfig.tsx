@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Swords, Target, BookOpen, Users, Gem, Map as MapIcon,
-  ScrollText, Landmark, Dices, BookMarked, Settings,
+  ScrollText, Landmark, Dices, BookMarked, Settings, Drama,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 
@@ -22,5 +22,6 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/wiki', label: 'World Wiki', icon: Landmark },
   { to: '/tables', label: 'Random Tables', icon: Dices },
   { to: '/rules', label: 'Rules Reference', icon: BookMarked },
+  { to: '/practice', label: 'Player Practice', icon: Drama },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];

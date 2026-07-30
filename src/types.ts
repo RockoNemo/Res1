@@ -159,6 +159,31 @@ export interface BattleMap {
   fog: boolean[];
 }
 
+export interface AiPartyCharacter {
+  id: string;
+  name: string;
+  race: string;
+  class: string;
+  level: number;
+  playstyle: string;
+  quirk: string;
+  color: string;
+  active: boolean;
+}
+
+export type PracticeSpeaker = 'dm' | 'party' | 'system' | 'suggestion';
+
+export interface PracticeMessage {
+  id: string;
+  speaker: PracticeSpeaker;
+  characterName?: string;
+  text: string;
+  timestamp: number;
+  revealed?: boolean;
+  pending?: boolean;
+  error?: boolean;
+}
+
 export interface Campaign {
   id: string;
   name: string;
@@ -175,4 +200,7 @@ export interface Campaign {
   diceHistory: DiceRollRecord[];
   nextSessionDate?: string;
   campaignNotes?: string;
+  aiParty: AiPartyCharacter[];
+  practiceSceneNotes: string;
+  practiceMessages: PracticeMessage[];
 }

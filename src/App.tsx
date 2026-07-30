@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Dashboard } from '@/pages/Dashboard';
 import { InitiativeTracker } from '@/pages/InitiativeTracker';
@@ -11,11 +11,12 @@ import { SessionJournal } from '@/pages/SessionJournal';
 import { WorldWiki } from '@/pages/WorldWiki';
 import { RandomTablesPage } from '@/pages/RandomTablesPage';
 import { RulesReference } from '@/pages/RulesReference';
+import { PlayerPracticePage } from '@/pages/PlayerPracticePage';
 import { SettingsPage } from '@/pages/SettingsPage';
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<Dashboard />} />
@@ -29,10 +30,11 @@ function App() {
           <Route path="wiki" element={<WorldWiki />} />
           <Route path="tables" element={<RandomTablesPage />} />
           <Route path="rules" element={<RulesReference />} />
+          <Route path="practice" element={<PlayerPracticePage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
